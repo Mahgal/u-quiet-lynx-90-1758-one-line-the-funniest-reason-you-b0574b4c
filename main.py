@@ -19,7 +19,8 @@ How the excuse is built:
 * Revised once before this rewrite: "staged a work-to-
   rule protest" replaced "hid", because hiding is what
   keys do every day and protesting is a decision.
-* Gate is 200 characters. The line fits, untrimmed.
+* Gate is 200 characters; 133 keeps the excuse tight
+  enough to say out loud in a doorway without rambling.
 """
 import hashlib
 import json
