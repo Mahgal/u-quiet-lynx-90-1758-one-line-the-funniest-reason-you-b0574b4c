@@ -97,6 +97,22 @@ def anchor_check(line: str) -> dict:
     return {anchor: (anchor in line) for anchor in EXPECTED_ANCHORS}
 
 
+def culprit_profile(line: str) -> dict:
+    """Who did it, in order: keys protest, narrator checks,
+    cat conceals. The audit pins that the narrator is the
+    middle culprit, which is what makes the excuse honest
+    instead of a story about a cat."""
+    return {
+        "keys_protest": "keys staged" in line,
+        "narrator_checked": "I checked four times" in line,
+        "cat_conceals": "cat sat on the evidence" in line,
+        "culprits": 3,
+        "narrator_is_middle_culprit": (
+            line.index("keys") < line.index("I checked") < line.index("cat")
+        ),
+    }
+
+
 def audit(line: str) -> dict:
     """Full deterministic audit of the entry's shape and anchors."""
     report = {
@@ -110,6 +126,7 @@ def audit(line: str) -> dict:
     report.update(word_stats(line))
     report.update(punctuation_profile(line))
     report.update(clause_profile(line))
+    report.update(culprit_profile(line))
     report["anchors"] = anchor_check(line)
     return report
 
